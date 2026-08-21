@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just For You 💖</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+}
+
+body{
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  color:#6b3150;
+
+  background:
+    radial-gradient(circle at 20% 15%,#fff4f1 0 12%,transparent 35%),
+    radial-gradient(circle at 85% 20%,#f5eaff 0 12%,transparent 35%),
+    linear-gradient(135deg,#ffd9df,#f5dff0,#e8ddf7);
+
+  transition:background 1.2s ease;
+}
+
+body.letterTheme{
+  background:
+    radial-gradient(circle at 15% 20%,#fff8ee,transparent 35%),
+    linear-gradient(135deg,#f8d8dc,#ead8ee,#fff0dc);
+}
+
+body.roseTheme{
+  background:
+    radial-gradient(circle at 50% 10%,#fff5e7,transparent 38%),
+    linear-gradient(135deg,#ffe1df,#f3ccd9,#e7d8ed);
+}
+
+body.finalTheme{
+  color:#5b3b4a;
+
+  background:
+    radial-gradient(circle at 50% 15%,#fff9ec,transparent 35%),
+    radial-gradient(circle at 80% 80%,#fbdce8,transparent 35%),
+    linear-gradient(135deg,#ffe7d6,#f8d8e6,#eadff5);
+}
+
+.box{
+  position:relative;
+  top:50%;
+  transform:translateY(-50%);
+
+  width:90%;
+  max-width:440px;
+
+  margin:auto;
+  padding:26px 18px;
+
+  border-radius:32px;
+
+  background:rgba(255,255,255,.40);
+
+  border:1px solid rgba(255,255,255,.7);
+
+  box-shadow:
+    0 15px 45px rgba(120,60,100,.18),
+    inset 0 1px 0 rgba(255,255,255,.8);
+
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+
+  max-height:92vh;
+  overflow:auto;
+}
+
+.box::-webkit-scrollbar{
+  width:0;
+}
+
+.ribbon{
+  font-size:48px;
+  animation:swing 1.6s infinite;
+}
+
+.heart{
+  font-size:72px;
+  animation:beat 1.05s infinite;
+  filter:drop-shadow(0 5px 12px rgba(255,80,140,.3));
+}
+
+h1{
+  font-size:30px;
+  color:#7b3153;
+  text-shadow:0 2px 15px rgba(255,255,255,.8);
+}
+
+h2{
+  color:#783957;
+}
+
+p{
+  line-height:1.65;
+}
+
+button{
+  border:0;
+  padding:13px 23px;
+  margin:7px;
+
+  border-radius:30px;
+
+  background:
+    linear-gradient(135deg,#e96c9b,#b94d80);
+
+  color:white;
+
+  font-size:16px;
+  cursor:pointer;
+
+  box-shadow:
+    0 8px 20px rgba(170,60,110,.25);
+
+  transition:.3s;
+
+  touch-action:manipulation;
+}
+
+button:hover{
+  transform:scale(1.07);
+}
+
+button:active{
+  transform:scale(.96);
+}
+
+
+/* GIFT */
+
+#gift{
+  font-size:80px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+
+/* SECTIONS */
+
+#letter,
+#final,
+#more,
+#ending,
+#finalEnding,
+#lockScreen,
+#intro,
+#memories,
+#rose,
+#question,
+#envelope{
+  display:none;
+  animation:appear 1s;
+}
+
+#typing,
+#moreTyping{
+  min-height:90px;
+}
+
+
+/* LOCK */
+
+.lock{
+  font-size:72px;
+  animation:lockBeat 1.2s infinite;
+}
+
+#password{
+  width:82%;
+
+  padding:14px;
+
+  border:1px solid rgba(180,80,120,.15);
+  outline:none;
+
+  border-radius:25px;
+
+  text-align:center;
+
+  font-size:18px;
+
+  background:rgba(255,255,255,.85);
+
+  color:#74334f;
+
+  box-shadow:
+    0 5px 20px rgba(120,50,80,.12);
+}
+
+#error{
+  display:none;
+
+  color:#b63268;
+
+  font-weight:bold;
+}
+
+.shake{
+  animation:shake .4s;
+}
+
+
+/* ENVELOPE */
+
+.envelope{
+  font-size:78px;
+  cursor:pointer;
+
+  animation:
+    floatSlow 1.8s infinite alternate;
+}
+
+
+/* ROSE */
+
+.rose{
+  font-size:85px;
+
+  animation:
+    roseBloom 1.5s infinite alternate;
+}
+
+
+/* LOVE METER */
+
+.meter{
+  width:90%;
+  height:25px;
+
+  margin:20px auto;
+
+  background:rgba(255,255,255,.5);
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  box-shadow:
+    inset 0 2px 7px rgba(100,50,80,.12);
+}
+
+.meterFill{
+  width:0%;
+  height:100%;
+
+  border-radius:30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff9cbd,
+      #e66c9d,
+      #f8c9df
+    );
+
+  box-shadow:
+    0 0 18px rgba(255,120,170,.5);
+
+  transition:
+    width 3s ease;
+}
+
+#percent{
+  font-size:25px;
+  font-weight:bold;
+}
+
+
+/* MEMORIES */
+
+.memory{
+  background:rgba(255,255,255,.48);
+
+  padding:15px;
+
+  margin:11px 0;
+
+  border-radius:22px;
+
+  box-shadow:
+    0 7px 20px rgba(100,50,80,.10);
+
+  animation:cardIn 1s;
+}
+
+.memoryIcon{
+  font-size:38px;
+}
+
+
+/* YES / NO */
+
+.choiceArea{
+  position:relative;
+
+  width:100%;
+
+  height:150px;
+
+  margin-top:10px;
+
+  overflow:visible;
+}
+
+#yesBtn{
+  position:relative;
+  z-index:10;
+}
+
+#noBtn{
+  position:absolute;
+
+  z-index:20;
+
+  left:58%;
+  top:10px;
+
+  background:#a98294;
+
+  box-shadow:
+    0 7px 16px rgba(100,70,90,.15);
+
+  transition:
+    left .25s ease,
+    top .25s ease,
+    transform .25s ease;
+}
+
+
+/* BOUQUET */
+
+.bouquet{
+  font-size:88px;
+
+  animation:
+    bouquet 1.4s infinite alternate;
+}
+
+
+/* FINAL */
+
+.endingHeart{
+  font-size:75px;
+
+  animation:
+    beat 1.2s infinite;
+}
+
+
+/* MUSIC */
+
+#musicBtn{
+  position:fixed;
+
+  top:15px;
+  right:15px;
+
+  z-index:100;
+
+  width:46px;
+  height:46px;
+
+  padding:0;
+  margin:0;
+
+  border-radius:50%;
+
+  font-size:20px;
+}
+
+
+/* PARTICLES */
+
+.particle{
+  position:fixed;
+
+  top:-50px;
+
+  pointer-events:none;
+
+  z-index:50;
+
+  animation:
+    fall linear forwards;
+}
+
+.petal{
+  filter:
+    drop-shadow(
+      0 2px 5px rgba(180,60,100,.2)
+    );
+}
+
+.float{
+  position:fixed;
+
+  bottom:-60px;
+
+  pointer-events:none;
+
+  z-index:50;
+
+  animation:
+    up linear forwards;
+}
+
+.star{
+  position:fixed;
+
+  pointer-events:none;
+
+  z-index:40;
+
+  animation:
+    twinkle 1.5s infinite alternate;
+}
+
+.firefly{
+  position:fixed;
+
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:#fff4a8;
+
+  box-shadow:
+    0 0 8px #fff4a8,
+    0 0 18px #ffd66d;
+
+  animation:
+    fireflyMove 5s ease-in-out infinite alternate;
+
+  pointer-events:none;
+
+  z-index:5;
+}
+
+.butterfly{
+  position:fixed;
+
+  font-size:24px;
+
+  pointer-events:none;
+
+  z-index:30;
+
+  animation:
+    butterflyMove 8s linear forwards;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes beat{
+
+  50%{
+    transform:scale(1.22);
+  }
+
+}
+
+@keyframes bounce{
+
+  50%{
+    transform:
+      translateY(-12px)
+      rotate(4deg);
+  }
+
+}
+
+@keyframes swing{
+
+  50%{
+    transform:rotate(10deg);
+  }
+
+}
+
+@keyframes appear{
+
+  from{
+    opacity:0;
+    transform:
+      scale(.7)
+      translateY(15px);
+  }
+
+  to{
+    opacity:1;
+    transform:
+      scale(1)
+      translateY(0);
+  }
+
+}
+
+@keyframes lockBeat{
+
+  50%{
+    transform:
+      scale(1.12)
+      rotate(2deg);
+  }
+
+}
+
+@keyframes shake{
+
+  0%,100%{
+    transform:translateX(0);
+  }
+
+  25%{
+    transform:translateX(-9px);
+  }
+
+  75%{
+    transform:translateX(9px);
+  }
+
+}
+
+@keyframes roseBloom{
+
+  from{
+    transform:
+      scale(.9)
+      rotate(-5deg);
+  }
+
+  to{
+    transform:
+      scale(1.15)
+      rotate(5deg);
+  }
+
+}
+
+@keyframes bouquet{
+
+  from{
+    transform:scale(.95);
+  }
+
+  to{
+    transform:scale(1.12);
+  }
+
+}
+
+@keyframes floatSlow{
+
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(-12px);
+  }
+
+}
+
+@keyframes cardIn{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes fall{
+
+  from{
+    transform:
+      translateY(-60px)
+      rotate(0deg);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  to{
+    transform:
+      translateY(115vh)
+      rotate(360deg);
+
+    opacity:.15;
+  }
+
+}
+
+@keyframes up{
+
+  from{
+    transform:
+      translateY(0)
+      rotate(0);
+
+    opacity:1;
+  }
+
+  to{
+    transform:
+      translateY(-115vh)
+      rotate(360deg);
+
+    opacity:0;
+  }
+
+}
+
+@keyframes twinkle{
+
+  from{
+    opacity:.15;
+  }
+
+  to{
+    opacity:1;
+  }
+
+}
+
+@keyframes fireflyMove{
+
+  from{
+    transform:
+      translate(0,0);
+
+    opacity:.2;
+  }
+
+  to{
+    transform:
+      translate(50px,-40px);
+
+    opacity:1;
+  }
+
+}
+
+@keyframes butterflyMove{
+
+  from{
+    left:-40px;
+    top:80%;
+
+    transform:rotate(0deg);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  50%{
+    top:40%;
+  }
+
+  to{
+    left:110%;
+    top:15%;
+
+    transform:rotate(15deg);
+
+    opacity:0;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- MUSIC -->
+
+<button id="musicBtn">
+🎵
+</button>
+
+
+<div class="box">
+
+
+<!-- START -->
+
+<div class="ribbon">
+🎀
+</div>
+
+<div class="heart">
+💖
+</div>
+
+<h1>
+Hey You... 🥰
+</h1>
+
+<p>
+I have a tiny surprise for you ✨
+</p>
+
+
+<!-- GIFT -->
+
+<div id="gift">
+🎁
+</div>
+
+<p>
+Tap the gift 👆
+</p>
+
+
+<!-- LOCK -->
+
+<div id="lockScreen">
+
+<div class="lock">
+🔐
+</div>
+
+<h2>
+It's Locked... 💕
+</h2>
+
+<p>
+Only someone special knows the password 😉
+</p>
+
+<input
+id="password"
+type="password"
+maxlength="5"
+placeholder="Enter Password 🔑"
+>
+
+<br>
+
+<button id="unlockBtn">
+Unlock 💖
+</button>
+
+<p id="error">
+Wrong password 😝 Try again!
+</p>
+
+<p>
+💡 Hint: Date of Birth 🎂
+</p>
+
+</div>
+
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<div style="font-size:65px">
+👑
+</div>
+
+<h2>
+For Someone Special 💕
+</h2>
+
+<p>
+Not everyone gets to see what's behind
+this little surprise... ✨
+</p>
+
+<button id="continueBtn">
+Continue 💌
+</button>
+
+</div>
+
+
+<!-- ENVELOPE -->
+
+<div id="envelope">
+
+<div
+class="envelope"
+id="envelopeIcon"
+>
+💌
+</div>
+
+<h2>
+A Letter For You 💕
+</h2>
+
+<p>
+Tap the envelope... 🥺
+</p>
+
+</div>
+
+
+<!-- LETTER -->
+
+<div id="letter">
+
+<h2>
+💌 A Little Letter 💌
+</h2>
+
+<p id="typing"></p>
+
+<button id="roseBtn">
+There's Something More 🌹
+</button>
+
+</div>
+
+
+<!-- ROSE -->
+
+<div id="rose">
+
+<div class="rose">
+🌹
+</div>
+
+<h2>
+A Rose For You 💕
+</h2>
+
+<p>
+Because some people deserve flowers
+<br>
+even without a special reason. 🌹
+</p>
+
+<button id="loveBtn">
+Check Something Special 💖
+</button>
+
+</div>
+
+
+<!-- LOVE METER -->
+
+<div id="final">
+
+<h2>
+💖 Love-O-Meter 💖
+</h2>
+
+<p>
+Let's see how special you are...
+</p>
+
+<div class="meter">
+
+<div
+class="meterFill"
+id="meterFill"
+>
+</div>
+
+</div>
+
+<div id="percent">
+0%
+</div>
+
+<p id="meterText"></p>
+
+<button
+id="memoryBtn"
+style="display:none"
+>
+One More Thing ✨
+</button>
+
+</div>
+
+
+<!-- MEMORIES -->
+
+<div id="memories">
+
+<h2>
+💞 Little Things 💞
+</h2>
+
+<div class="memory">
+
+<div class="memoryIcon">
+😊
+</div>
+
+<p>
+A smile that makes everything
+feel better.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<div class="memoryIcon">
+✨
+</div>
+
+<p>
+A moment that becomes
+a beautiful memory.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<div class="memoryIcon">
+💖
+</div>
+
+<p>
+A feeling that words can't
+completely explain.
+</p>
+
+</div>
+
+<button id="secretBtn">
+Secret Message 🥺
+</button>
+
+</div>
+
+
+<!-- SECRET -->
+
+<div id="more">
+
+<div class="heart">
+💗
+</div>
+
+<h2>
+Wait... One Last Thing 🥺
+</h2>
+
+<p id="moreTyping"></p>
+
+<button id="questionBtn">
+There's One Question 💝
+</button>
+
+</div>
+
+
+<!-- QUESTION -->
+
+<div id="question">
+
+<div style="font-size:65px">
+🥺👉👈
+</div>
+
+<h2>
+Can I Keep This Little Moment Forever? 💖
+</h2>
+
+<p id="questionText">
+Please choose carefully... 😌💕
+</p>
+
+<div class="choiceArea">
+
+<button id="yesBtn">
+YES 💖
+</button>
+
+<button id="noBtn">
+NO 😝
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ENDING -->
+
+<div id="ending">
+
+<div class="bouquet">
+💐
+</div>
+
+<h2>
+For You... 💖
+</h2>
+
+<p>
+A little bouquet of happiness,<br>
+a little bit of magic,<br>
+and a whole lot of smiles. ✨
+</p>
+
+<button id="lastClickBtn">
+One Last Click 🌙
+</button>
+
+</div>
+
+
+<!-- FINAL ENDING -->
+
+<div id="finalEnding">
+
+<div class="endingHeart">
+💖
+</div>
+
+<h2>
+That's All... 🥺💕
+</h2>
+
+<p>
+Some surprises are small...<br>
+but they're made with a big heart. ✨
+</p>
+
+<p>
+🌹 Keep smiling<br>
+🎀 Keep shining<br>
+💖 Keep being you
+</p>
+
+<h3>
+Made with 💖 Just For You
+</h3>
+
+<p>
+🌙✨ Good Night, Sweet Soul ✨🌙
+</p>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const gift =
+document.getElementById("gift");
+
+const lockScreen =
+document.getElementById("lockScreen");
+
+const password =
+document.getElementById("password");
+
+const error =
+document.getElementById("error");
+
+const intro =
+document.getElementById("intro");
+
+const envelope =
+document.getElementById("envelope");
+
+const letter =
+document.getElementById("letter");
+
+const rose =
+document.getElementById("rose");
+
+const finalSection =
+document.getElementById("final");
+
+const memories =
+document.getElementById("memories");
+
+const more =
+document.getElementById("more");
+
+const question =
+document.getElementById("question");
+
+const ending =
+document.getElementById("ending");
+
+const finalEndingSection =
+document.getElementById("finalEnding");
+
+const noBtn =
+document.getElementById("noBtn");
+
+const yesBtn =
+document.getElementById("yesBtn");
+
+
+let noCount = 0;
+
+let musicPlaying = false;
+
+let audioContext = null;
+
+let musicTimer = null;
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+gift.addEventListener(
+"click",
+function(){
+
+  gift.style.display = "none";
+
+  lockScreen.style.display = "block";
+
+}
+);
+
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+document
+.getElementById("unlockBtn")
+.addEventListener(
+"click",
+unlock
+);
+
+
+password.addEventListener(
+"keydown",
+function(e){
+
+  if(e.key === "Enter"){
+
+    unlock();
+
+  }
+
+}
+);
+
+
+function unlock(){
+
+  const pass =
+  password.value.trim();
+
+  if(pass === "26-02"){
+
+    error.style.display = "none";
+
+    lockScreen.style.display = "none";
+
+    intro.style.display = "block";
+
+    createRain(35);
+
+    createStars(20);
+
+  }
+
+  else{
+
+    error.style.display = "block";
+
+    lockScreen.classList.remove("shake");
+
+    void lockScreen.offsetWidth;
+
+    lockScreen.classList.add("shake");
+
+    password.value = "";
+
+  }
+
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+document
+.getElementById("continueBtn")
+.addEventListener(
+"click",
+showEnvelope
+);
+
+
+function showEnvelope(){
+
+  intro.style.display = "none";
+
+  envelope.style.display = "block";
+
+  createFireflies(12);
+
+  createButterfly();
+
+}
+
+
+/* =====================================================
+   ENVELOPE
+===================================================== */
+
+document
+.getElementById("envelopeIcon")
+.addEventListener(
+"click",
+openEnvelope
+);
+
+
+function openEnvelope(){
+
+  envelope.style.display = "none";
+
+  document.body.classList.add(
+    "letterTheme"
+  );
+
+  letter.style.display = "block";
+
+  typeMessage();
+
+  createPetalRain(20);
+
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+function typeMessage(){
+
+  const text =
+  "You are someone really special... 💖 " +
+  "So I made this little surprise just for you. " +
+  "I hope this tiny corner of the internet " +
+  "makes you smile today. 🥺✨";
+
+  const area =
+  document.getElementById("typing");
+
+  area.innerHTML = "";
+
+  let i = 0;
+
+  function type(){
+
+    if(i < text.length){
+
+      area.innerHTML +=
+      text.charAt(i);
+
+      i++;
+
+      setTimeout(
+        type,
+        45
+      );
+
+    }
+
+  }
+
+  type();
+
+}
+
+
+document
+.getElementById("roseBtn")
+.addEventListener(
+"click",
+showRose
+);
+
+
+/* =====================================================
+   ROSE
+===================================================== */
+
+function showRose(){
+
+  letter.style.display = "none";
+
+  document.body.classList.remove(
+    "letterTheme"
+  );
+
+  document.body.classList.add(
+    "roseTheme"
+  );
+
+  rose.style.display = "block";
+
+  createPetalRain(30);
+
+  createButterfly();
+
+}
+
+
+document
+.getElementById("loveBtn")
+.addEventListener(
+"click",
+showLove
+);
+
+
+/* =====================================================
+   LOVE METER
+===================================================== */
+
+function showLove(){
+
+  rose.style.display = "none";
+
+  document.body.classList.remove(
+    "roseTheme"
+  );
+
+  document.body.classList.add(
+    "finalTheme"
+  );
+
+  finalSection.style.display =
+  "block";
+
+  const meterFill =
+  document.getElementById(
+    "meterFill"
+  );
+
+  const percent =
+  document.getElementById(
+    "percent"
+  );
+
+  const meterText =
+  document.getElementById(
+    "meterText"
+  );
+
+  meterFill.style.width =
+  "100%";
+
+  let count = 0;
+
+  const timer =
+  setInterval(
+    function(){
+
+      count++;
+
+      percent.innerHTML =
+      count + "%";
+
+      if(count >= 100){
+
+        clearInterval(timer);
+
+        meterText.innerHTML =
+        "Okay... that's officially 100% special. 🥺💖";
+
+        document.getElementById(
+          "memoryBtn"
+        ).style.display =
+        "inline-block";
+
+      }
+
+    },
+    30
+  );
+
+  createFireflies(15);
+
+  createStars(20);
+
+}
+
+
+document
+.getElementById("memoryBtn")
+.addEventListener(
+"click",
+showMemories
+);
+
+
+/* =====================================================
+   MEMORIES
+===================================================== */
+
+function showMemories(){
+
+  finalSection.style.display =
+  "none";
+
+  memories.style.display =
+  "block";
+
+  createFireflies(12);
+
+  createButterfly();
+
+}
+
+
+document
+.getElementById("secretBtn")
+.addEventListener(
+"click",
+showMore
+);
+
+
+/* =====================================================
+   SECRET
+===================================================== */
+
+function showMore(){
+
+  memories.style.display =
+  "none";
+
+  more.style.display =
+  "block";
+
+  const text =
+  "If you reached this far... 🥺 " +
+  "then here's the little secret: " +
+  "you deserve all the beautiful moments, " +
+  "all the smiles and all the happiness in the world. 💖✨";
+
+  const area =
+  document.getElementById(
+    "moreTyping"
+  );
+
+  area.innerHTML = "";
+
+  let i = 0;
+
+  function type(){
+
+    if(i < text.length){
+
+      area.innerHTML +=
+      text.charAt(i);
+
+      i++;
+
+      setTimeout(
+        type,
+        45
+      );
+
+    }
+
+  }
+
+  type();
+
+  createPetalRain(25);
+
+}
+
+
+document
+.getElementById("questionBtn")
+.addEventListener(
+"click",
+showQuestion
+);
+
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+function showQuestion(){
+
+  more.style.display =
+  "none";
+
+  question.style.display =
+  "block";
+
+  noCount = 0;
+
+  noBtn.style.display =
+  "block";
+
+  noBtn.style.left =
+  "58%";
+
+  noBtn.style.top =
+  "10px";
+
+  noBtn.style.transform =
+  "scale(1) rotate(0deg)";
+
+  document.getElementById(
+    "questionText"
+  ).innerHTML =
+  "Please choose carefully... 😌💕";
+
+  createHearts(15);
+
+}
+
+
+/* =====================================================
+   YES
+===================================================== */
+
+yesBtn.addEventListener(
+"click",
+yesAnswer
+);
+
+
+function yesAnswer(){
+
+  yesBtn.style.transform =
+  "scale(1.25)";
+
+  document.getElementById(
+    "questionText"
+  ).innerHTML =
+  "Yayyy! 🥺💖 I knew you would choose YES! ✨";
+
+  noBtn.style.display =
+  "none";
+
+  createRain(50);
+
+  createStars(25);
+
+  setTimeout(
+    function(){
+
+      question.style.display =
+      "none";
+
+      ending.style.display =
+      "block";
+
+    },
+    1300
+  );
+
+}
+
+
+/* =====================================================
+   NO BUTTON
+===================================================== */
+
+const noMessages = [
+
+  "Are you sure? 🥺",
+
+  "Think again... 😭💖",
+
+  "NO is getting shy 😂",
+
+  "Please don't do this 👉👈",
+
+  "One more chance? 🥺💕",
+
+  "Okay okay... but try YES 😌",
+
+  "Nice try 😝💖",
+
+  "Almost caught me! 😂",
+
+  "NO button says: nope! 🏃💨"
+
+];
+
+
+function noAnswer(){
+
+  noCount++;
+
+  const area =
+  document.querySelector(
+    ".choiceArea"
+  );
+
+  const areaWidth =
+  area.clientWidth;
+
+  const areaHeight =
+  area.clientHeight;
+
+  const buttonWidth =
+  noBtn.offsetWidth;
+
+  const buttonHeight =
+  noBtn.offsetHeight;
+
+  const maxX =
+  Math.max(
+    5,
+    areaWidth -
+    buttonWidth -
+    5
+  );
+
+  const maxY =
+  Math.max(
+    5,
+    areaHeight -
+    buttonHeight -
+    5
+  );
+
+  const x =
+  Math.floor(
+    Math.random() *
+    maxX
+  );
+
+  const y =
+  Math.floor(
+    Math.random() *
+    maxY
+  );
+
+  noBtn.style.left =
+  x + "px";
+
+  noBtn.style.top =
+  y + "px";
+
+  const rotation =
+  Math.floor(
+    Math.random() * 20 - 10
+  );
+
+  const scale =
+  0.9 +
+  Math.random() * 0.15;
+
+  noBtn.style.transform =
+  "rotate(" +
+  rotation +
+  "deg) scale(" +
+  scale +
+  ")";
+
+  document.getElementById(
+    "questionText"
+  ).innerHTML =
+  noMessages[
+    (noCount - 1) %
+    noMessages.length
+  ];
+
+  createHearts(5);
+
+}
+
+
+/*
+  Mobile touch
+*/
+
+noBtn.addEventListener(
+"pointerdown",
+function(e){
+
+  e.preventDefault();
+
+  noAnswer();
+
+}
+);
+
+
+/*
+  Stop normal click
+*/
+
+noBtn.addEventListener(
+"click",
+function(e){
+
+  e.preventDefault();
+
+}
+);
+
+
+/* =====================================================
+   FINAL ENDING
+===================================================== */
+
+document
+.getElementById("lastClickBtn")
+.addEventListener(
+"click",
+showFinalEnding
+);
+
+
+function showFinalEnding(){
+
+  ending.style.display =
+  "none";
+
+  finalEndingSection.style.display =
+  "block";
+
+  createRain(60);
+
+  createStars(30);
+
+  createFireflies(18);
+
+  createButterfly();
+
+}
+
+
+/* =====================================================
+   RAIN
+===================================================== */
+
+function createRain(amount){
+
+  for(
+    let i = 0;
+    i < amount;
+    i++
+  ){
+
+    const p =
+    document.createElement(
+      "div"
+    );
+
+    p.className =
+    "particle";
+
+    const items = [
+      "💖",
+      "💕",
+      "💗",
+      "🌸",
+      "🌷"
+    ];
+
+    p.innerHTML =
+    items[
+      Math.floor(
+        Math.random() *
+        items.length
+      )
+    ];
+
+    p.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    p.style.fontSize =
+    14 +
+    Math.random() *
+    25 +
+    "px";
+
+    p.style.animationDuration =
+    4 +
+    Math.random() *
+    5 +
+    "s";
+
+    p.style.animationDelay =
+    Math.random() *
+    2 +
+    "s";
+
+    document.body.appendChild(p);
+
+    setTimeout(
+      function(){
+
+        p.remove();
+
+      },
+      10000
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   PETAL RAIN
+===================================================== */
+
+function createPetalRain(amount){
+
+  for(
+    let i = 0;
+    i < amount;
+    i++
+  ){
+
+    const p =
+    document.createElement(
+      "div"
+    );
+
+    p.className =
+    "particle petal";
+
+    const items = [
+      "🌹",
+      "🌸",
+      "🌷",
+      "💮"
+    ];
+
+    p.innerHTML =
+    items[
+      Math.floor(
+        Math.random() *
+        items.length
+      )
+    ];
+
+    p.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    p.style.fontSize =
+    15 +
+    Math.random() *
+    25 +
+    "px";
+
+    p.style.animationDuration =
+    5 +
+    Math.random() *
+    5 +
+    "s";
+
+    p.style.animationDelay =
+    Math.random() *
+    2 +
+    "s";
+
+    document.body.appendChild(p);
+
+    setTimeout(
+      function(){
+
+        p.remove();
+
+      },
+      11000
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   HEARTS
+===================================================== */
+
+function createHearts(
+  amount = 20
+){
+
+  for(
+    let i = 0;
+    i < amount;
+    i++
+  ){
+
+    const heart =
+    document.createElement(
+      "div"
+    );
+
+    heart.className =
+    "float";
+
+    const items = [
+      "💖",
+      "💕",
+      "💗",
+      "💓",
+      "💞",
+      "❤️"
+    ];
+
+    heart.innerHTML =
+    items[
+      Math.floor(
+        Math.random() *
+        items.length
+      )
+    ];
+
+    heart.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    heart.style.fontSize =
+    18 +
+    Math.random() *
+    35 +
+    "px";
+
+    heart.style.animationDuration =
+    3 +
+    Math.random() *
+    4 +
+    "s";
+
+    document.body.appendChild(
+      heart
+    );
+
+    setTimeout(
+      function(){
+
+        heart.remove();
+
+      },
+      8000
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   STARS
+===================================================== */
+
+function createStars(
+  amount = 20
+){
+
+  for(
+    let i = 0;
+    i < amount;
+    i++
+  ){
+
+    const star =
+    document.createElement(
+      "div"
+    );
+
+    star.className =
+    "star";
+
+    const items = [
+      "✨",
+      "⭐",
+      "🌟",
+      "💫"
+    ];
+
+    star.innerHTML =
+    items[
+      Math.floor(
+        Math.random() *
+        items.length
+      )
+    ];
+
+    star.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    star.style.top =
+    Math.random() *
+    100 +
+    "vh";
+
+    star.style.fontSize =
+    10 +
+    Math.random() *
+    25 +
+    "px";
+
+    document.body.appendChild(
+      star
+    );
+
+    setTimeout(
+      function(){
+
+        star.remove();
+
+      },
+      7000
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   BUTTERFLY
+===================================================== */
+
+function createButterfly(){
+
+  const butterfly =
+  document.createElement(
+    "div"
+  );
+
+  butterfly.className =
+  "butterfly";
+
+  butterfly.innerHTML =
+  "🦋";
+
+  butterfly.style.animationDuration =
+  7 +
+  Math.random() *
+  4 +
+  "s";
+
+  document.body.appendChild(
+    butterfly
+  );
+
+  setTimeout(
+    function(){
+
+      butterfly.remove();
+
+    },
+    12000
+  );
+
+}
+
+
+/* =====================================================
+   FIREFLIES
+===================================================== */
+
+function createFireflies(
+  amount
+){
+
+  for(
+    let i = 0;
+    i < amount;
+    i++
+  ){
+
+    const firefly =
+    document.createElement(
+      "div"
+    );
+
+    firefly.className =
+    "firefly";
+
+    firefly.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    firefly.style.top =
+    Math.random() *
+    100 +
+    "vh";
+
+    firefly.style.animationDelay =
+    Math.random() *
+    3 +
+    "s";
+
+    document.body.appendChild(
+      firefly
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+document
+.getElementById("musicBtn")
+.addEventListener(
+"click",
+toggleMusic
+);
+
+
+function toggleMusic(){
+
+  if(!audioContext){
+
+    audioContext =
+    new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+  }
+
+  if(musicPlaying){
+
+    clearInterval(
+      musicTimer
+    );
+
+    musicPlaying =
+    false;
+
+    document.getElementById(
+      "musicBtn"
+    ).innerHTML =
+    "🎵";
+
+  }
+
+  else{
+
+    musicPlaying =
+    true;
+
+    document.getElementById(
+      "musicBtn"
+    ).innerHTML =
+    "🔊";
+
+    playTone();
+
+    musicTimer =
+    setInterval(
+      playTone,
+      1800
+    );
+
+  }
+
+}
+
+
+function playTone(){
+
+  if(!audioContext){
+    return;
+  }
+
+  const osc =
+  audioContext.createOscillator();
+
+  const gain =
+  audioContext.createGain();
+
+  osc.type =
+  "sine";
+
+  osc.frequency.value =
+  523.25;
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.035,
+    audioContext.currentTime +
+    0.05
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime +
+    1
+  );
+
+  osc.connect(gain);
+
+  gain.connect(
+    audioContext.destination
+  );
+
+  osc.start();
+
+  osc.stop(
+    audioContext.currentTime +
+    1
+  );
+
+}
+
+</script>
+
+</body>
+</html>
